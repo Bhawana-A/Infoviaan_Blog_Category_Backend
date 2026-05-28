@@ -1,0 +1,1746 @@
+/* /* @charset "UTF-8";
+:root {
+    --primary: #0f172a;
+    --primary-dark: #4f46e5;
+    --secondary: #1e40af;
+    --middle: #1e3a8a;
+    --dark: #0f172a;
+    --dark-light: #1e293b;
+    --light: #f8fafc;
+    --side-text: #0f172a;
+    --border: #0f172a6e;
+    --light-color: #486583;
+    --text-color: #93999e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+.containers {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 50px;
+}
+
+------------------------ header section starts here -----------------------------
+Custom Animations
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+Header
+header {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+Header Styles
+.header-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--middle) 50%, var(--secondary) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-gradient::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+Glass Morphism Effect
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+Floating Elements
+.float-animation {
+    animation: float 6s ease-in-out infinite;
+}
+
+------------------------ header section starts here -----------------------------
+
+Main Layout
+.main-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+------------------------ Sidebar section starts here -----------------------------
+.sidebar {
+    background: rgba(255, 255, 255, 0.527);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.sidebar-section {
+    margin-bottom: 2rem;
+}
+
+.sidebar-section h3 {
+    font-size: 1.1rem;
+    color: var(--side-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.difficulty-options,
+.topic-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.option-btn {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.option-btn:hover {
+    border-color: #030f42;
+    background: #f8f9ff;
+}
+
+.option-btn.active {
+    background-color: #030f42;
+    color: white;
+    border-color: #030f42;
+}
+
+Add Category Button
+.add-category-btn {
+    background: white ;
+    color: #0f172a ;
+    border: 2px solid #0f172a ;
+}
+
+Hover Effect
+.add-category-btn:hover {
+    background-color: #030f42 ;
+    color: white ;
+    border-color: #030f42 ;
+}
+
+.option-btn i {
+    margin-right: 0.5rem;
+    width: 16px;
+}
+
+------------------------ Sidebar section ends here -----------------------------
+
+
+Content Area
+.content {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.content-header {
+    margin-bottom: 2rem;
+}
+
+.content-header h2 {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.content-header p {
+    color: #666;
+}
+
+------------------------ Modules Grid section starts here -----------------------------
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.module-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-color: #667eea;
+}
+
+.module-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--light);
+    border: 1.6px solid #666;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--dark);
+}
+
+.module-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.module-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--light-color);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-light);
+}
+
+.module-description {
+    color: var(--light-color);
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.explore-btn {
+    width: 100%;
+    padding: 0.75rem;
+    color: var(--dark);
+    border: 1px solid var(--dark);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+    transform: translateY(-2px);
+    border: none;
+    color: var(--light);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+------------------------ Modules Grid section ends here -----------------------------
+
+
+
+------------------------ Validate Your Mastery Section starts here -----------------------------
+
+Institutional Section
+.institutional-section {
+    background: linear-gradient(135deg, #161c2e 0%, #060513 100%);
+    color: white;
+    padding: 50px 35px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.institutional-content {
+    position: relative;
+    z-index: 1;
+}
+
+.validation-title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    letter-spacing: 0.6px;
+}
+
+.validation-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 16px;
+    letter-spacing: 1.4px;
+    font-weight: 300;
+}
+
+.validation-text {
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    color: var(--text-color);
+}
+
+.validate-btn {
+    background: #f3f3f3;
+    color: var(--dark);
+    font-weight: 700;
+    padding: 12px 25px;
+}
+
+.code-block {
+    background-color: rgba(0, 0, 0, 0.144);
+    border-radius: 10px;
+    padding: 15px 20px;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: auto;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-head p {
+    display: flex;
+    gap: 5px;
+}
+
+.circle1,
+.circle2,
+.circle3 {
+    width: 13px;
+    height: 13px;
+    border-radius: 50px;
+}
+
+.circle1 {
+    background-color: rgb(197, 27, 41);
+}
+
+.circle2 {
+    background-color: #cfa825;
+}
+
+.circle3 {
+    background-color: #1bc989;
+}
+
+.code-block pre {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    color: #e2e8f0;
+}
+
+.code-block .keyword {
+    color: #6b85a0;
+}
+
+.code-block .function {
+    color: #a6a8ad;
+}
+
+.code-block .string {
+    color: #1db47d;
+}
+
+.code-block .comment1 {
+    color: #94a3b8a8;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.code-block .comment {
+    color: #94a3b8a8;
+    font-size: 13px;
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+------------------------ Validate Your Mastery Section ends here -----------------------------
+
+=========================================================
+   RESPONSIVE DESIGN
+=========================================================
+
+---------- 2560px Large Screens ----------
+@media (min-width: 2000px) {
+
+    .containers {
+        max-width: 1800px;
+        padding: 20px 80px;
+    }
+
+    .header-gradient h1 {
+        font-size: 4rem;
+    }
+
+    .header-gradient p {
+        font-size: 1.3rem;
+        width: 100% !important;
+        max-width: 1000px;
+    }
+
+    .glass {
+        width: 170px !important;
+        height: 170px !important;
+    }
+
+    .glass i {
+        font-size: 4rem !important;
+    }
+
+    .module-card {
+        padding: 2rem;
+    }
+
+    .module-description {
+        font-size: 1rem;
+    }
+
+    .validation-title {
+        font-size: 2.7rem;
+    }
+
+    .validation-text {
+        font-size: 1.15rem;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+---------- 1440px Laptop ----------
+@media (max-width: 1440px) {
+
+    .containers {
+        padding: 20px 40px;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        max-width: 700px;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+---------- 1024px Tablet Landscape ----------
+@media (max-width: 1024px) {
+
+    .containers {
+        padding: 20px 25px;
+    }
+
+    .main-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 1.5rem;
+    }
+
+    .header-gradient .d-flex {
+        gap: 2rem;
+    }
+
+    .header-gradient h1 {
+        font-size: 2.5rem;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        max-width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .glass {
+        width: 110px !important;
+        height: 110px !important;
+    }
+
+    .glass i {
+        font-size: 2.8rem !important;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .institutional-section {
+        padding: 40px 25px;
+    }
+
+    .code-block pre {
+        font-size: 14px;
+    }
+}
+
+
+---------- 768px Tablet ----------
+@media (max-width: 768px) {
+
+    .containers {
+        padding: 15px;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
+
+    .header-gradient .container-fluid {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .header-gradient .d-flex {
+        flex-direction: column;
+        align-items: center !important;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .header-gradient h1 {
+        font-size: 2.1rem;
+        line-height: 1.3;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+
+    IMPORTANT FIX
+    .d-none.d-md-block {
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .glass {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .glass i {
+        font-size: 2.3rem !important;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .institutional-section {
+        padding: 35px 20px;
+    }
+
+    .validation-title {
+        font-size: 1.6rem;
+    }
+
+    .code-block {
+        margin-top: 2rem;
+    }
+
+    .code-block pre {
+        font-size: 13px;
+    }
+}
+
+
+---------- 425px Mobile ----------
+@media (max-width: 425px) {
+
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    .containers {
+        padding: 10px;
+    }
+
+    .header-gradient {
+        width: 100%;
+    }
+
+    .header-gradient .container-fluid {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    .header-gradient::before {
+        width: 250%;
+        height: 250%;
+        top: -80%;
+        right: -80%;
+    }
+
+    .header-gradient .d-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .header-gradient h1 {
+        font-size: 1.7rem;
+        line-height: 1.3;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        max-width: 100%;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .d-none.d-md-block {
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .glass {
+        width: 90px !important;
+        height: 90px !important;
+    }
+
+    .glass i {
+        font-size: 2rem !important;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-card {
+        padding: 1.2rem;
+    }
+
+    .module-description {
+        font-size: 0.88rem;
+    }
+
+    .content-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .validation-title {
+        font-size: 1.4rem;
+    }
+
+    .validation-text {
+        font-size: 0.9rem;
+    }
+
+    .validate-btn {
+        width: 100%;
+    }
+
+    .institutional-section {
+        padding: 25px 15px;
+    }
+
+    .code-block {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .code-block pre {
+        font-size: 12px;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}
+
+
+---------- 375px Small Mobile ----------
+@media (max-width: 375px) {
+
+    .header-gradient h1 {
+        font-size: 1.45rem;
+    }
+
+    .header-gradient p {
+        font-size: 0.85rem;
+    }
+
+    .glass {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    .glass i {
+        font-size: 1.7rem !important;
+    }
+
+    .content-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .sidebar {
+        padding: 1rem;
+    }
+
+    .option-btn {
+        font-size: 0.85rem;
+        padding: 0.7rem;
+    }
+
+    .module-name {
+        font-size: 1.1rem;
+    }
+
+    .module-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.3rem;
+    }
+
+    .module-stats {
+        gap: 0.5rem;
+    }
+
+    .stat-number {
+        font-size: 1rem;
+    }
+
+    .code-block pre {
+        font-size: 11px;
+    }
+}
+
+
+---------- 320px Extra Small Mobile ----------
+@media (max-width: 320px) {
+
+    .header-gradient .container-fluid {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .header-gradient::before {
+        width: 300%;
+        height: 300%;
+        top: -100%;
+        right: -100%;
+    }
+
+    .header-gradient h1 {
+        font-size: 1.25rem;
+    }
+
+    .header-gradient p {
+        font-size: 0.8rem;
+    }
+
+    .glass {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    .glass i {
+        font-size: 1.4rem !important;
+    }
+
+    .content {
+        padding: 0.8rem;
+    }
+
+    .sidebar {
+        padding: 0.8rem;
+    }
+
+    .option-btn {
+        font-size: 0.8rem;
+        padding: 0.6rem;
+    }
+
+    .module-card {
+        padding: 1rem;
+    }
+
+    .module-description {
+        font-size: 0.8rem;
+    }
+
+    .validation-title {
+        font-size: 1.2rem;
+    }
+
+    .validation-text {
+        font-size: 0.8rem;
+    }
+
+    .validate-btn {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .code-block {
+        padding: 10px;
+    }
+
+    .code-block pre {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+} */
+
+
+
+
+
+
+
+:root {
+    --primary: #0f172a;
+    --primary-dark: #4f46e5;
+    --secondary: #1e40af;
+    --middle: #1e3a8a;
+    --dark: #0f172a;
+    --dark-light: #1e293b;
+    --light: #f8fafc;
+    --side-text: #0f172a;
+    --border: #0f172a6e;
+    --light-color: #486583;
+    --text-color: #93999e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+.containers {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 50px;
+}
+
+/* ------------------------ header section starts here ----------------------------- */
+/* Custom Animations */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Header */
+header {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Header Styles */
+.header-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--middle) 50%, var(--secondary) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.header-gradient::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+}
+
+/* Glass Morphism Effect */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Floating Elements */
+.float-animation {
+    animation: float 6s ease-in-out infinite;
+}
+
+/* ------------------------ header section starts here ----------------------------- */
+
+/* Main Layout */
+.main-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+/* ------------------------ Sidebar section starts here ----------------------------- */
+.sidebar {
+    background: rgba(255, 255, 255, 0.527);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.sidebar-section {
+    margin-bottom: 2rem;
+}
+
+.sidebar-section h3 {
+    font-size: 1.1rem;
+    color: var(--side-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+.difficulty-options,
+.topic-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.option-btn {
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.option-btn:hover {
+    border-color: #030f42;
+    background: #f8f9ff;
+}
+
+.option-btn.active {
+    background: #030f42;
+    color: white;
+    border-color: #030f42;
+}
+
+.option-btn i {
+    margin-right: 0.5rem;
+    width: 16px;
+}
+
+/* ------------------------ Sidebar section ends here ----------------------------- */
+
+
+/* Content Area */
+.content {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.content-header {
+    margin-bottom: 2rem;
+}
+
+.content-header h2 {
+    font-size: 1.8rem;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+}
+
+.content-header p {
+    color: #666;
+}
+
+/* ------------------------ Modules Grid section starts here ----------------------------- */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.module-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-color: #667eea;
+}
+
+.module-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--light);
+    border: 1.6px solid #666;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--dark);
+}
+
+.module-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+
+.module-stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: var(--light-color);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--dark-light);
+}
+
+.module-description {
+    color: var(--light-color);
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.explore-btn {
+    width: 100%;
+    padding: 0.75rem;
+    color: var(--dark);
+    border: 1px solid var(--dark);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+    transform: translateY(-2px);
+    border: none;
+    color: var(--light);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* ------------------------ Modules Grid section ends here ----------------------------- */
+
+
+
+/* ------------------------ Validate Your Mastery Section starts here ----------------------------- */
+
+/* Institutional Section */
+.institutional-section {
+    background: linear-gradient(135deg, #161c2e 0%, #060513 100%);
+    color: white;
+    padding: 50px 35px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.institutional-content {
+    position: relative;
+    z-index: 1;
+}
+
+.validation-title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin-bottom: 25px;
+    letter-spacing: 0.6px;
+}
+
+.validation-subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    margin-bottom: 16px;
+    letter-spacing: 1.4px;
+    font-weight: 300;
+}
+
+.validation-text {
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    color: var(--text-color);
+}
+
+.validate-btn {
+    background: #f3f3f3;
+    color: var(--dark);
+    font-weight: 700;
+    padding: 12px 25px;
+}
+
+.code-block {
+    background-color: rgba(0, 0, 0, 0.144);
+    border-radius: 10px;
+    padding: 15px 20px;
+    /* font-family: 'Consolas', 'Monaco', 'Courier New', monospace; */
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-x: auto;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-head p {
+    display: flex;
+    gap: 5px;
+}
+
+.circle1,
+.circle2,
+.circle3 {
+    width: 13px;
+    height: 13px;
+    border-radius: 50px;
+}
+
+.circle1 {
+    background-color: rgb(197, 27, 41);
+}
+
+.circle2 {
+    background-color: #cfa825;
+}
+
+.circle3 {
+    background-color: #1bc989;
+}
+
+.code-block pre {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    color: #e2e8f0;
+}
+
+.code-block .keyword {
+    color: #6b85a0;
+}
+
+.code-block .function {
+    color: #a6a8ad;
+}
+
+.code-block .string {
+    color: #1db47d;
+}
+
+.code-block .comment1 {
+    color: #94a3b8a8;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.code-block .comment {
+    color: #94a3b8a8;
+    font-size: 13px;
+    letter-spacing: 1px;
+    /* font-style: italic; */
+}
+
+/* ------------------------ Validate Your Mastery Section ends here ----------------------------- */
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+/* ---------- 2560px Large Screens ---------- */
+@media (min-width: 2000px) {
+
+    .containers {
+        max-width: 1800px;
+        padding: 20px 80px;
+    }
+
+    .header-gradient h1 {
+        font-size: 4rem;
+    }
+
+    .header-gradient p {
+        font-size: 1.3rem;
+        width: 100% !important;
+        max-width: 1000px;
+    }
+
+    .glass {
+        width: 170px !important;
+        height: 170px !important;
+    }
+
+    .glass i {
+        font-size: 4rem !important;
+    }
+
+    .module-card {
+        padding: 2rem;
+    }
+
+    .module-description {
+        font-size: 1rem;
+    }
+
+    .validation-title {
+        font-size: 2.7rem;
+    }
+
+    .validation-text {
+        font-size: 1.15rem;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* ---------- 1440px Laptop ---------- */
+@media (max-width: 1440px) {
+
+    .containers {
+        padding: 20px 40px;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        max-width: 700px;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* ---------- 1024px Tablet Landscape ---------- */
+@media (max-width: 1024px) {
+
+    .containers {
+        padding: 20px 25px;
+    }
+
+    .main-layout {
+        grid-template-columns: 220px 1fr;
+        gap: 1.5rem;
+    }
+
+    .header-gradient .d-flex {
+        gap: 2rem;
+    }
+
+    .header-gradient h1 {
+        font-size: 2.5rem;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        max-width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .glass {
+        width: 110px !important;
+        height: 110px !important;
+    }
+
+    .glass i {
+        font-size: 2.8rem !important;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .institutional-section {
+        padding: 40px 25px;
+    }
+
+    .code-block pre {
+        font-size: 14px;
+    }
+}
+
+
+/* ---------- 768px Tablet ---------- */
+@media (max-width: 768px) {
+
+    .containers {
+        padding: 15px;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+    }
+
+    .content {
+        padding: 1.5rem;
+    }
+
+    .header-gradient .container-fluid {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .header-gradient .d-flex {
+        flex-direction: column;
+        align-items: center !important;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .header-gradient h1 {
+        font-size: 2.1rem;
+        line-height: 1.3;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+
+    /* IMPORTANT FIX */
+    .d-none.d-md-block {
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .glass {
+        width: 100px !important;
+        height: 100px !important;
+    }
+
+    .glass i {
+        font-size: 2.3rem !important;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .institutional-section {
+        padding: 35px 20px;
+    }
+
+    .validation-title {
+        font-size: 1.6rem;
+    }
+
+    .code-block {
+        margin-top: 2rem;
+    }
+
+    .code-block pre {
+        font-size: 13px;
+    }
+}
+
+
+/* ---------- 425px Mobile ---------- */
+@media (max-width: 425px) {
+
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
+    .containers {
+        padding: 10px;
+    }
+
+    .header-gradient {
+        width: 100%;
+    }
+
+    .header-gradient .container-fluid {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    .header-gradient::before {
+        width: 250%;
+        height: 250%;
+        top: -80%;
+        right: -80%;
+    }
+
+    .header-gradient .d-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .header-gradient h1 {
+        font-size: 1.7rem;
+        line-height: 1.3;
+    }
+
+    .header-gradient p {
+        width: 100% !important;
+        max-width: 100%;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .d-none.d-md-block {
+        display: flex !important;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .glass {
+        width: 90px !important;
+        height: 90px !important;
+    }
+
+    .glass i {
+        font-size: 2rem !important;
+    }
+
+    .content {
+        padding: 1rem;
+    }
+
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .module-card {
+        padding: 1.2rem;
+    }
+
+    .module-description {
+        font-size: 0.88rem;
+    }
+
+    .content-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .validation-title {
+        font-size: 1.4rem;
+    }
+
+    .validation-text {
+        font-size: 0.9rem;
+    }
+
+    .validate-btn {
+        width: 100%;
+    }
+
+    .institutional-section {
+        padding: 25px 15px;
+    }
+
+    .code-block {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .code-block pre {
+        font-size: 12px;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}
+
+
+/* ---------- 375px Small Mobile ---------- */
+@media (max-width: 375px) {
+
+    .header-gradient h1 {
+        font-size: 1.45rem;
+    }
+
+    .header-gradient p {
+        font-size: 0.85rem;
+    }
+
+    .glass {
+        width: 80px !important;
+        height: 80px !important;
+    }
+
+    .glass i {
+        font-size: 1.7rem !important;
+    }
+
+    .content-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .sidebar {
+        padding: 1rem;
+    }
+
+    .option-btn {
+        font-size: 0.85rem;
+        padding: 0.7rem;
+    }
+
+    .module-name {
+        font-size: 1.1rem;
+    }
+
+    .module-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.3rem;
+    }
+
+    .module-stats {
+        gap: 0.5rem;
+    }
+
+    .stat-number {
+        font-size: 1rem;
+    }
+
+    .code-block pre {
+        font-size: 11px;
+    }
+}
+
+
+/* ---------- 320px Extra Small Mobile ---------- */
+@media (max-width: 320px) {
+
+    .header-gradient .container-fluid {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .header-gradient::before {
+        width: 300%;
+        height: 300%;
+        top: -100%;
+        right: -100%;
+    }
+
+    .header-gradient h1 {
+        font-size: 1.25rem;
+    }
+
+    .header-gradient p {
+        font-size: 0.8rem;
+    }
+
+    .glass {
+        width: 70px !important;
+        height: 70px !important;
+    }
+
+    .glass i {
+        font-size: 1.4rem !important;
+    }
+
+    .content {
+        padding: 0.8rem;
+    }
+
+    .sidebar {
+        padding: 0.8rem;
+    }
+
+    .option-btn {
+        font-size: 0.8rem;
+        padding: 0.6rem;
+    }
+
+    .module-card {
+        padding: 1rem;
+    }
+
+    .module-description {
+        font-size: 0.8rem;
+    }
+
+    .validation-title {
+        font-size: 1.2rem;
+    }
+
+    .validation-text {
+        font-size: 0.8rem;
+    }
+
+    .validate-btn {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+
+    .code-block {
+        padding: 10px;
+    }
+
+    .code-block pre {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+}
